@@ -56,6 +56,13 @@ function JsonFormatterPage({ seoPath }) {
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
+    const prerender = document.getElementById("seo-prerender");
+    if (prerender) {
+      prerender.remove();
+    }
+  }, []);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const userLink = params.get("q");
     if (userLink) {

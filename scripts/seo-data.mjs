@@ -1,6 +1,26 @@
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+
 export const HOST = "https://free-json-formatter.web-free.site";
 
+const homepageModuleUrl = pathToFileURL(
+  path.resolve("src/seo/homepageSeo.js"),
+).href;
+const { buildHomepageSeoPage, renderHomepageSeoHtml } = await import(
+  homepageModuleUrl
+);
+const homepage = buildHomepageSeoPage();
+
 export const PRERENDER_PAGES = [
+  {
+    path: "/",
+    locale: homepage.locale,
+    title: homepage.title,
+    description: homepage.description,
+    keywords: homepage.keywords,
+    h1: homepage.h1,
+    snippet: renderHomepageSeoHtml(),
+  },
   {
     path: "/fr/",
     locale: "fr",

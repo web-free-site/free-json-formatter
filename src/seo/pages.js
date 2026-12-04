@@ -1,35 +1,8 @@
 import { SITE } from "../site";
+import { buildHomepageSeoPage } from "./homepageSeo";
 
 export const SEO_PAGES = [
-  {
-    path: "/",
-    locale: "en",
-    title: "Free JSON Formatter — Beautify & Validate JSON Online | No Sign-Up",
-    description:
-      "Format messy JSON, validate syntax and JSON Schema, edit with Monaco, and download results. 100% in your browser. Free, no account.",
-    h1: "Free JSON formatter, validator, and beautifier",
-    keywords: "free json formatter, json beautifier, json validator, online json editor",
-    paragraphs: [
-      "Paste API responses, config files, or log snippets and prettify them instantly. Free JSON Formatter runs entirely in your browser with the Monaco editor — the same engine many IDEs use.",
-      "Turn on validation to catch trailing commas, bad quotes, and schema mismatches before they reach production. Upload a file, load from a URL (when CORS allows), or type directly.",
-      "No sign-up, no server-side storage. Optional peer-to-peer share uses WebRTC only when you choose it.",
-    ],
-    faq: [
-      {
-        q: "Is Free JSON Formatter really free?",
-        a: "Yes. There is no subscription and no account. Formatting happens in your browser.",
-      },
-      {
-        q: "Does my JSON get uploaded to a server?",
-        a: "No. Processing stays on your device unless you explicitly download or use peer share.",
-      },
-      {
-        q: "Can I validate JSON Schema?",
-        a: "Yes. Enable validation in the sidebar and pick a schema from the catalog or paste a URL.",
-      },
-    ],
-    tool: true,
-  },
+  buildHomepageSeoPage(),
   {
     path: "/fr/",
     locale: "fr",

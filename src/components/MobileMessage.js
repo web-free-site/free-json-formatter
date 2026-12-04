@@ -13,13 +13,13 @@ const Container = styled.div`
 const MobileMessage = () => {
   return (
     <Container>
-      <h1
+      <h2
         css={`
           font-size: 1.8rem;
         `}
       >
         We do not support mobile devices currently.
-      </h1>
+      </h2>
       <p>
         <span role="img" aria-label="Sad face">
           ☹️
