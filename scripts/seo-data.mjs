@@ -87,6 +87,7 @@ export const PRERENDER_PAGES = [
 
 export const SITEMAP_PATHS = [
   "/how-to-fix-unexpected-token-in-json",
+  "/how-to-convert-json-to-csv-for-excel",
   "/how-to-minify-json",
   "/",
   "/fr/",

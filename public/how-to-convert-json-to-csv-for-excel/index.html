@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to convert JSON to CSV for Excel</title>
+<meta name="description" content="Turn a JSON array into a CSV spreadsheet you can open in Excel: validate the payload, pick columns, escape commas, and import UTF-8 correctly.">
+<link rel="canonical" href="https://free-json-formatter.web-free.site/how-to-convert-json-to-csv-for-excel">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to convert JSON to CSV for Excel">
+<meta property="og:description" content="Turn a JSON array into a CSV spreadsheet you can open in Excel: validate the payload, pick columns, escape commas, and import UTF-8 correctly.">
+<meta property="og:url" content="https://free-json-formatter.web-free.site/how-to-convert-json-to-csv-for-excel">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to convert JSON to CSV for Excel">
+<meta name="twitter:description" content="Turn a JSON array into a CSV spreadsheet you can open in Excel: validate the payload, pick columns, escape commas, and import UTF-8 correctly.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to convert JSON to CSV for Excel", "description": "Turn a JSON array into a CSV spreadsheet you can open in Excel: validate the payload, pick columns, escape commas, and import UTF-8 correctly.", "inLanguage": "en", "step": [{"@type": "HowToStep", "position": 1, "name": "Validate the JSON first", "text": "Paste the payload into Free JSON Formatter and fix syntax errors. Excel cannot repair invalid JSON for you."}, {"@type": "HowToStep", "position": 2, "name": "Confirm the top-level shape", "text": "CSV maps naturally to a table: an array of objects with similar keys, or one object you expand into a single row."}, {"@type": "HowToStep", "position": 3, "name": "Choose column headers", "text": "Collect every key you need as a header row. For nested fields, flatten names such as address.city or serialize nested objects to a string."}, {"@type": "HowToStep", "position": 4, "name": "Write CSV rows with proper escaping", "text": "Output comma-separated values. Wrap fields that contain commas, quotes, or line breaks in double quotes and double any inner quote characters."}, {"@type": "HowToStep", "position": 5, "name": "Open or import in Excel", "text": "Save as .csv with UTF-8. In Excel, use Data → Get Data or From Text/CSV so encoding and delimiters are explicit."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to convert JSON to CSV for Excel", "description": "Turn a JSON array into a CSV spreadsheet you can open in Excel: validate the payload, pick columns, escape commas, and import UTF-8 correctly.", "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "mainEntityOfPage": "https://free-json-formatter.web-free.site/how-to-convert-json-to-csv-for-excel", "author": {"@type": "Organization", "name": "web-free.site", "url": "https://web-free.site/"}, "publisher": {"@type": "Organization", "name": "web-free.site", "url": "https://web-free.site/"}, "about": "Free JSON Formatter"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Excel open a JSON file directly?", "acceptedAnswer": {"@type": "Answer", "text": "Recent Excel builds can connect to JSON through Power Query, but many teams still convert to CSV first because a flat table is easier to filter, chart, and share. CSV is the reliable interchange format for spreadsheet workflows."}}, {"@type": "Question", "name": "What JSON shape converts cleanly to CSV?", "acceptedAnswer": {"@type": "Answer", "text": "An array of objects where each object represents one row and keys are column names works best. A single object can become one row. Arbitrary nested trees need flattening or separate sheets."}}, {"@type": "Question", "name": "How do I handle nested JSON fields in CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a flattening rule: dot-separated column names (user.name), repeated prefixes (name, name_2), or stringify nested objects into one cell as compact JSON. Stay consistent so formulas and pivots behave predictably."}}, {"@type": "Question", "name": "Why do special characters look wrong in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Excel may guess the wrong encoding when you double-click a CSV. Save UTF-8 and import through From Text/CSV, or add a UTF-8 BOM if your locale still misreads accented characters."}}]}</script>
+<style>
+  :root { color-scheme: light dark; }
+  body.wf-guide{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;background:#fff;color:#1a1a1a}
+  .wf-guide-header,.wf-guide-main{max-width:46rem;margin:0 auto;padding:1rem 1.15rem}
+  .wf-guide-header{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:baseline;border-bottom:1px solid #e3e3e3}
+  .wf-guide-header a{color:inherit;text-decoration:none;font-weight:700}
+  .wf-guide-header nav a{font-weight:500;text-decoration:underline;margin-right:.8rem}
+  .wf-guide-main h1{margin:.4rem 0 1rem;font-size:1.85rem;line-height:1.25}
+  .wf-guide-main h2{margin:1.6rem 0 .5rem;font-size:1.2rem}
+  .wf-guide-main p,.wf-guide-main li{margin:0 0 .75rem}
+  .wf-guide-main ol{padding-left:1.25rem}
+  .wf-guide-main a{color:#0b57d0}
+  .wf-guide-main .wf-cta{margin:1.5rem 0}
+  @media (prefers-color-scheme:dark){
+    body.wf-guide{background:#111;color:#f3f3f3}
+    .wf-guide-header{border-bottom-color:#333}
+    .wf-guide-main a{color:#8ab4f8}
+  }
+</style>
+<script src="https://ref.web-free.site/r.js" defer></script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-8DG5MK8YPM"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-8DG5MK8YPM');</script>
+</head>
+<body class="wf-guide">
+  <header class="wf-guide-header">
+    <a href="/">Free JSON Formatter</a>
+    <nav aria-label="Page">
+      <a href="/">Open the tool</a>
+      <a href="https://web-free.site/">All free tools</a>
+    </nav>
+  </header>
+  <main class="wf-guide-main">
+    <article>
+      <h1>How to convert JSON to CSV for Excel</h1>
+      <p>Excel thinks in rows and columns; JSON thinks in objects and arrays. When an API returns a list of records, product catalog, or survey answers, you often need a <code>.csv</code> file you can sort, filter, and chart. This guide walks through a dependable manual workflow: validate the JSON, decide how each field becomes a column, write CSV with correct escaping, then open the file in Excel without mangling commas or accents.</p>
+      <p>Start in <a href="/">Free JSON Formatter</a> so you can see the structure in a tree-friendly layout and catch syntax problems before export. You can also read <a href="/how-to-fix-unexpected-token-in-json">how to fix unexpected token errors</a> if parsing fails, or <a href="/how-to-minify-json">how to minify JSON</a> when you are preparing payloads on the way in.</p>
+      <h2>Steps</h2>
+      <ol><li><strong>Validate the JSON first.</strong> Paste the payload into the formatter and turn on validation. Fix trailing commas, quote issues, or truncated copy-paste before you build a table.</li><li><strong>Confirm the top-level shape.</strong> The easy case is an array of similar objects: <code>[{"id":1,"name":"Ada"},{"id":2,"name":"Grace"}]</code>. One object can become a single-row CSV. A bare string or number at the root is usually not tabular without extra wrapping.</li><li><strong>Choose column headers.</strong> List every key you want as a column. If rows omit optional keys, leave those cells empty in CSV rather than shifting columns.</li><li><strong>Write CSV rows with proper escaping.</strong> Separate fields with commas. Wrap a field in double quotes when it contains a comma, a quote, or a newline, and write internal quotes as <code>""</code>. Represent <code>null</code> as an empty cell or the word <code>null</code>—pick one convention and keep it.</li><li><strong>Open or import in Excel.</strong> Save the text as <code>utf-8</code> CSV. On Windows, use <strong>Data → From Text/CSV</strong> (or Get Data) so delimiter and encoding are explicit. Double-clicking a CSV sometimes misreads UTF-8 or splits on the wrong delimiter for your locale.</li></ol>
+      <h2>JSON shapes that map well to spreadsheets</h2>
+      <p>Tabular export works when each record is a flat object. Arrays inside a row (for example <code>tags: ["json","csv"]</code>) do not fit one cell unless you join them: <code>json|csv</code>, or keep JSON inside the cell. Arrays of objects at the root are ideal; a single giant object with hundreds of keys may be easier to leave as JSON unless you only need a subset.</p>
+      <p>If the API wraps rows inside a property—<code>{"data":[...],"page":1}</code>—extract the inner array before conversion. The formatter’s tree viewer helps you spot that wrapper quickly.</p>
+      <h2>Flattening nested objects</h2>
+      <p>Nested fields such as <code>{"user":{"name":"Lee","age":30}}</code> need a rule. Common patterns include dot notation (<code>user.name</code>, <code>user.age</code>), underscore paths (<code>user_name</code>), or storing <code>{"name":"Lee","age":30}</code> as a JSON string in one column when depth is irregular. Deep nesting or mixed types across rows often deserves multiple sheets or a proper ETL tool; CSV is best for relatively flat data.</p>
+      <h2>Types, dates, and booleans</h2>
+      <p>JSON distinguishes <code>true</code>, <code>false</code>, and numbers. Excel may auto-convert dates if strings look like ISO-8601 (<code>2026-12-06T08:00:00Z</code>). Large integers can lose precision if Excel treats them as floats—prefix with a single quote or import as text when IDs must stay exact. Booleans usually become <code>TRUE</code>/<code>FALSE</code> or lowercase strings; either is fine if you stay consistent.</p>
+      <h2>A minimal example</h2>
+      <p>Given validated JSON:</p>
+      <p><code>[{"sku":"A1","qty":3,"note":"Box, large"},{"sku":"B2","qty":1,"note":"OK"}]</code></p>
+      <p>A matching CSV might be:</p>
+      <p><code>sku,qty,note<br>A1,3,"Box, large"<br>B2,1,OK</code></p>
+      <p>Note the quoted <code>note</code> value in the first row because of the embedded comma.</p>
+      <h2>Automating when files grow</h2>
+      <p>For occasional exports, a short script in Python (<code>json</code> + <code>csv</code>), Node, or a spreadsheet formula is enough. For recurring pipelines, run the same flattening rules in your job scheduler. The manual steps above stay the specification: they define which columns exist and how nested data is represented.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Can Excel open a JSON file directly?</h3>
+      <p>Sometimes, through Power Query, but CSV remains the portable choice when you need a simple table without teaching colleagues a new import path.</p>
+      <h3>What if my JSON is JSON Lines (one object per line)?</h3>
+      <p>Wrap the lines into a JSON array—surround the file with <code>[</code> and <code>]</code>, and add commas between objects—or parse each line separately. Standard JSON is one value; NDJSON is a different format.</p>
+      <h3>Why does Excel put everything in column A?</h3>
+      <p>Your file may use semicolons as separators because of regional settings, while you exported commas. Re-import and choose the delimiter manually, or export semicolon-separated CSV for that locale.</p>
+      <p class="wf-cta">Validate your source JSON in <a href="/">Free JSON Formatter</a>, then build your CSV with the rules above. Related: <a href="/how-to-minify-json">How to minify JSON</a> · <a href="/how-to-fix-unexpected-token-in-json">How to fix an unexpected token in JSON</a>.</p>
+    </article>
+  </main>
+  
+<p class="web-free-legal-links"><a href="https://web-free.site/terms/">Terms</a> · <a href="https://web-free.site/privacy/">Privacy</a></p>
+<aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">
+  <style>
+    .wf-more-tools{box-sizing:border-box;width:100%;margin:2.5rem 0 0;padding:1.5rem 1rem 5rem;border-top:1px solid rgba(0,0,0,.12);background:rgba(248,249,251,.97);color:#1a1a1a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.5}
+    .wf-more-tools *{box-sizing:border-box}
+    .wf-more-tools h2{margin:0 0 .35rem;font-size:1.15rem;font-weight:700}
+    .wf-more-tools .wf-mt-lead{margin:0 0 1rem;color:#333}
+    .wf-more-tools .wf-mt-lead a{color:#0b57d0}
+    .wf-more-tools .wf-mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem 1.25rem}
+    .wf-more-tools h3{margin:0 0 .4rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#444}
+    .wf-more-tools ul{margin:0;padding:0;list-style:none}
+    .wf-more-tools li{margin:0 0 .25rem}
+    .wf-more-tools a{color:#0b57d0;text-decoration:underline}
+    .wf-more-tools a:hover{text-decoration:none}
+    @media (prefers-color-scheme:dark){
+      .wf-more-tools{background:rgba(22,24,28,.96);color:#f2f2f2;border-top-color:rgba(255,255,255,.14)}
+      .wf-more-tools .wf-mt-lead,.wf-more-tools h3{color:#c8c8c8}
+      .wf-more-tools a{color:#8ab4f8}
+    }
+  </style>
+  <h2 id="wf-mt-title">More free tools</h2>
+  <p class="wf-mt-lead">These utilities run in your browser. Browse the full list on <a href="https://web-free.site/?ref=json-formatter">web-free.site</a>.</p>
+  <div class="wf-mt-grid">
+    <div class="wf-mt-cat wf-mt-guides"><h3>Guides on this site</h3><ul><li><a href="/how-to-fix-unexpected-token-in-json">How to fix an unexpected token in JSON</a></li><li><a href="/how-to-minify-json">How to minify JSON</a></li><li><a href="/how-to-convert-json-to-csv-for-excel">How to convert JSON to CSV for Excel</a></li></ul></div>
+    <div class="wf-mt-cat"><h3>Documents &amp; writing</h3><ul><li><a href="https://free-word-counter.web-free.site/?ref=json-formatter">Free Word Counter</a></li><li><a href="https://free-pdf-converter.web-free.site/?ref=json-formatter">Free PDF Converter</a></li><li><a href="https://free-cv-maker.web-free.site/?ref=json-formatter">Free CV Maker</a></li><li><a href="https://free-invoice-generator.web-free.site/?ref=json-formatter">Free Invoice Generator</a></li><li><a href="https://free-typing-test.web-free.site/?ref=json-formatter">Free Typing Test</a></li><li><a href="https://free-signature-generator.web-free.site/?ref=json-formatter">Free Signature Generator</a></li><li><a href="https://free-email-signature-generator.web-free.site/?ref=json-formatter">Free Email Signature Generator</a></li></ul></div><div class="wf-mt-cat"><h3>Images &amp; codes</h3><ul><li><a href="https://free-qr-code-creator.web-free.site/?ref=json-formatter">Free QR Code Creator</a></li><li><a href="https://free-image-resizer.web-free.site/?ref=json-formatter">Free Image Resizer</a></li><li><a href="https://free-image-to-text.web-free.site/?ref=json-formatter">Free Image to Text</a></li><li><a href="https://free-background-remover.web-free.site/?ref=json-formatter">Free Background Remover</a></li><li><a href="https://free-image-compressor.web-free.site/?ref=json-formatter">Free Image Compressor</a></li><li><a href="https://free-heic-to-jpg.web-free.site/?ref=json-formatter">Free HEIC to JPG Converter</a></li><li><a href="https://free-image-upscaler.web-free.site/?ref=json-formatter">Free Image Upscaler</a></li><li><a href="https://free-passport-photo-maker.web-free.site/?ref=json-formatter">Free Passport Photo Maker</a></li><li><a href="https://free-png-to-svg.web-free.site/?ref=json-formatter">Free PNG to SVG Converter</a></li><li><a href="https://free-meme-generator.web-free.site/?ref=json-formatter">Free Meme Generator</a></li><li><a href="https://free-color-picker.web-free.site/?ref=json-formatter">Free Color Picker</a></li><li><a href="https://free-gif-maker.web-free.site/?ref=json-formatter">Free GIF Maker</a></li><li><a href="https://free-photo-editor.web-free.site/?ref=json-formatter">Free Photo Editor</a></li><li><a href="https://free-logo-maker.web-free.site/?ref=json-formatter">Free Logo Maker</a></li></ul></div><div class="wf-mt-cat"><h3>Calculators &amp; currency</h3><ul><li><a href="https://free-online-calculator.web-free.site/en/?ref=json-formatter">Free Online Calculator</a></li><li><a href="https://free-currency-converter.web-free.site/?ref=json-formatter">Free Currency Converter</a></li><li><a href="https://free-unit-converter.web-free.site/?ref=json-formatter">Free Unit Converter</a></li><li><a href="https://free-loan-calculator.web-free.site/?ref=json-formatter">Free Loan Calculator</a></li><li><a href="https://free-age-calculator.web-free.site/?ref=json-formatter">Free Age Calculator</a></li><li><a href="https://free-percentage-calculator.web-free.site/?ref=json-formatter">Free Percentage Calculator</a></li><li><a href="https://free-bmi-calculator.web-free.site/?ref=json-formatter">Free BMI Calculator</a></li></ul></div><div class="wf-mt-cat"><h3>Text &amp; SEO</h3><ul><li><a href="https://free-ai-humanizer.web-free.site/?ref=json-formatter">Free AI Humanizer</a></li><li><a href="https://free-seo-generator.web-free.site/?ref=json-formatter">Free SEO Generator</a></li><li><a href="https://free-backlink-generator.web-free.site/?ref=json-formatter">Free Backlink Generator</a></li><li><strong>Free JSON Formatter</strong></li><li><a href="https://free-text-to-speech.web-free.site/?ref=json-formatter">Free Text to Speech</a></li><li><a href="https://free-speech-to-text.web-free.site/?ref=json-formatter">Free Speech to Text</a></li><li><a href="https://free-diff-checker.web-free.site/?ref=json-formatter">Free Diff Checker</a></li><li><a href="https://free-citation-generator.web-free.site/?ref=json-formatter">Free Citation Generator</a></li></ul></div><div class="wf-mt-cat"><h3>Audio &amp; video</h3><ul><li><a href="https://free-video-to-mp3.web-free.site/?ref=json-formatter">Free Video to MP3 Converter</a></li><li><a href="https://free-mp3-cutter.web-free.site/?ref=json-formatter">Free MP3 Cutter</a></li><li><a href="https://free-screen-recorder.web-free.site/?ref=json-formatter">Free Screen Recorder</a></li><li><a href="https://free-video-compressor.web-free.site/?ref=json-formatter">Free Video Compressor</a></li><li><a href="https://free-video-to-gif.web-free.site/?ref=json-formatter">Free Video to GIF Converter</a></li><li><a href="https://free-audio-converter.web-free.site/?ref=json-formatter">Free Audio Converter</a></li><li><a href="https://free-video-converter.web-free.site/?ref=json-formatter">Free Video Converter</a></li></ul></div><div class="wf-mt-cat"><h3>Files</h3><ul><li><a href="https://free-zip-tool.web-free.site/?ref=json-formatter">Free ZIP Tool</a></li></ul></div><div class="wf-mt-cat"><h3>Test data</h3><ul><li><a href="https://free-fake-address-generator.web-free.site/?ref=json-formatter">Free Fake Address Generator</a></li><li><a href="https://free-fake-name-generator.web-free.site/?ref=json-formatter">Free Fake Name Generator</a></li></ul></div><div class="wf-mt-cat"><h3>Security &amp; passwords</h3><ul><li><a href="https://free-password-generator.web-free.site/?ref=json-formatter">Free Password Generator</a></li></ul></div><div class="wf-mt-cat"><h3>Time</h3><ul><li><a href="https://free-time-zone-converter.web-free.site/?ref=json-formatter">Free Time Zone Converter</a></li></ul></div><div class="wf-mt-cat"><h3>Drawing</h3><ul><li><a href="https://free-whiteboard.web-free.site/?ref=json-formatter">Free Whiteboard</a></li></ul></div><div class="wf-mt-cat"><h3>Random &amp; pickers</h3><ul><li><a href="https://free-spin-wheel.web-free.site/?ref=json-formatter">Free Spin Wheel</a></li></ul></div>
+  </div>
+</aside>
+
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e2f5f96ab32442ebb6e6f650615b58a"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/wf-ads.js" defer></script>
+</body>
+</html>

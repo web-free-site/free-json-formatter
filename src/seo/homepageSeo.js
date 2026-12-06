@@ -124,14 +124,20 @@ export const HOMEPAGE_SECTIONS = [
       "Explore step-by-step articles on this site, including ",
       {
         type: "link",
-        href: "/how-to-minify-json",
-        text: "How to minify JSON",
-      },
-      " and ",
-      {
-        type: "link",
         href: "/how-to-fix-unexpected-token-in-json",
         text: "How to fix an unexpected token in JSON",
+      },
+      ", ",
+      {
+        type: "link",
+        href: "/how-to-convert-json-to-csv-for-excel",
+        text: "How to convert JSON to CSV for Excel",
+      },
+      ", and ",
+      {
+        type: "link",
+        href: "/how-to-minify-json",
+        text: "How to minify JSON",
       },
       `. Browse the full collection of in-browser utilities on `,
       {
